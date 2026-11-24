@@ -2153,6 +2153,33 @@ export const packs = [
       "zondicons-align-justified",
       "zondicons-align-left"
     ]
+  },
+  {
+    "id": "glyphs",
+    "name": "IconVault Glyphs",
+    "description": "Original letter, number, symbol, and punctuation glyphs drawn from the Inter typeface for typography-level coverage.",
+    "license": "OFL-1.1",
+    "licenseName": "SIL Open Font License 1.1",
+    "licenseUrl": "https://openfontlicense.org",
+    "website": "https://github.com/rsms/inter",
+    "source": "https://github.com/rsms/inter",
+    "attribution": "Glyph outlines derived from Inter by Rasmus Andersson, SIL OFL 1.1. The font software is not redistributed; only the vector paths are used.",
+    "attributionRequired": false,
+    "styles": [
+      "solid",
+      "outline"
+    ],
+    "count": 189,
+    "preview": [
+      "glyphs-circled-0",
+      "glyphs-circled-1",
+      "glyphs-circled-2",
+      "glyphs-circled-3",
+      "glyphs-circled-4",
+      "glyphs-circled-5",
+      "glyphs-circled-6",
+      "glyphs-circled-7"
+    ]
   }
 ];
 
@@ -2215,7 +2242,7 @@ export const styles = [
   }
 ];
 
-export const iconCount = 173364;
+export const iconCount = 173553;
 
 export function packById(id) {
   return packs.find((pack) => pack.id === id) ?? null;

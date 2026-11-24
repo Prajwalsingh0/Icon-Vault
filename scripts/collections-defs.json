@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "startup-essentials",
+    "name": "Startup Essentials",
+    "description": "The small set most product interfaces need on day one: navigation, status, and core actions.",
+    "terms": ["home", "search", "settings", "user", "bell", "mail", "plus", "check", "menu", "grid"]
+  },
+  {
+    "slug": "developer-icons",
+    "name": "Developer Icons",
+    "description": "Glyphs for terminals, source control, and code.",
+    "terms": ["code", "terminal", "git", "bug", "braces", "package", "command", "server", "console", "brackets"]
+  },
+  {
+    "slug": "dashboard-ui",
+    "name": "Dashboard UI",
+    "description": "Controls for filters, status, charts, and dense app chrome.",
+    "terms": ["chart", "layout", "filter", "sliders", "bell", "check", "alert", "download", "table", "widget", "analytics", "grid"]
+  },
+  {
+    "slug": "ecommerce",
+    "name": "E-commerce",
+    "description": "Cart, bag, tag, receipt, and shipping icons for storefronts.",
+    "terms": ["cart", "shopping", "bag", "tag", "receipt", "truck", "store", "gift", "percent", "credit card", "basket"]
+  },
+  {
+    "slug": "social-media",
+    "name": "Social Media",
+    "description": "Messaging, sharing, and reaction icons for social products.",
+    "terms": ["message", "share", "send", "heart", "at sign", "thumbs up", "comment", "user plus", "megaphone", "chat"]
+  },
+  {
+    "slug": "mobile-app",
+    "name": "Mobile App",
+    "description": "Compact controls that read clearly on small screens.",
+    "terms": ["smartphone", "menu", "home", "search", "bell", "user", "plus", "grid", "settings", "chevron"]
+  },
+  {
+    "slug": "auth-security",
+    "name": "Authentication & Security",
+    "description": "Locks, shields, keys, and verification marks for sign-in and access control.",
+    "terms": ["lock", "shield", "key", "fingerprint", "eye", "user check", "scan", "login", "verify", "security"]
+  },
+  {
+    "slug": "communication",
+    "name": "Communication",
+    "description": "Mail, chat, phone, and video icons for messaging apps.",
+    "terms": ["mail", "message", "phone", "video", "send", "chat", "at sign", "inbox", "bell", "mic", "comment"]
+  },
+  {
+    "slug": "navigation",
+    "name": "Navigation",
+    "description": "Maps, compasses, pins, and routes for wayfinding UI.",
+    "terms": ["map", "navigation", "compass", "location", "route", "arrow", "pin", "globe", "signpost", "milestone", "direction"]
+  },
+  {
+    "slug": "files-documents",
+    "name": "Files & Documents",
+    "description": "Files, folders, archives, and document marks for productivity apps.",
+    "terms": ["folder", "archive", "clipboard", "notebook", "newspaper", "sheet", "page", "book", "scroll"]
+  },
+  {
+    "slug": "finance",
+    "name": "Finance",
+    "description": "Money, cards, wallets, and charts for fintech interfaces.",
+    "terms": ["dollar", "credit card", "wallet", "bank", "coin", "chart", "cash", "percent", "receipt", "piggy", "money", "euro"]
+  },
+  {
+    "slug": "education",
+    "name": "Education",
+    "description": "Books, pencils, and classroom glyphs for learning products.",
+    "terms": ["book", "graduation", "pencil", "school", "backpack", "globe", "lightbulb", "ruler", "student", "mortarboard"]
+  },
+  {
+    "slug": "gaming",
+    "name": "Gaming",
+    "description": "Controllers, dice, targets, and play marks for game UI.",
+    "terms": ["gamepad", "arcade", "chess", "puzzle", "xbox", "playstation", "nintendo", "retro", "bowling", "slot", "casino", "headset", "trophy"]
+  },
+  {
+    "slug": "ai-technology",
+    "name": "AI & Technology",
+    "description": "Neural, bot, chip, and intelligence glyphs for AI products.",
+    "terms": ["brain", "robot", "chip", "ai", "neural", "cpu", "bot", "sparkles", "database", "cloud", "intelligence", "microchip"]
+  },
+  {
+    "slug": "travel",
+    "name": "Travel",
+    "description": "Planes, maps, luggage, and hotel marks for travel products.",
+    "terms": ["plane", "map", "location", "compass", "luggage", "hotel", "car", "ship", "train", "sun", "backpack", "globe"]
+  },
+  {
+    "slug": "weather",
+    "name": "Weather",
+    "description": "Sun, cloud, rain, and forecast glyphs for weather surfaces.",
+    "terms": ["sun", "cloud", "rain", "snow", "wind", "thermometer", "umbrella", "moon", "lightning", "droplet", "storm"]
+  },
+  {
+    "slug": "media-entertainment",
+    "name": "Media & Entertainment",
+    "description": "Play, video, music, and camera icons for media products.",
+    "terms": ["play", "video", "music", "camera", "image", "film", "headphones", "speaker", "tv", "mic", "movie", "clapperboard"]
+  },
+  {
+    "slug": "healthcare",
+    "name": "Healthcare",
+    "description": "Medical, heart, pill, and hospital icons for health products.",
+    "terms": ["heart", "medical", "stethoscope", "pill", "hospital", "doctor", "syringe", "thermometer", "bandage", "health", "ambulance"]
+  },
+  {
+    "slug": "cybersecurity",
+    "name": "Cybersecurity",
+    "description": "Shields, locks, keys, and fingerprint marks for security surfaces.",
+    "terms": ["shield", "lock", "key", "fingerprint", "bug", "virus", "firewall", "security", "eye", "user check", "alert", "scan"]
+  },
+  {
+    "slug": "brands",
+    "name": "Brand Marks",
+    "description": "Monochrome and color marks for well-known products and companies.",
+    "terms": ["github", "figma", "vercel", "react", "npm", "slack", "twitter", "discord", "stripe", "spotify", "youtube", "google", "microsoft", "apple", "aws", "docker"]
+  }
+]

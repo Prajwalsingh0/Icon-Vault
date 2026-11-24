@@ -11,6 +11,8 @@ import { useCatalog, useMarkup } from "@/lib/use-catalog";
 import { downloadIconsZip } from "@/lib/export-zip";
 import { librarySearch } from "@/lib/library-search";
 
+const COLLECTION_LIMIT = 64;
+
 export function CollectionDetailPage({ slug }) {
   const curated = getCollection(slug);
   const mine = useCollections();
@@ -29,18 +31,18 @@ export function CollectionDetailPage({ slug }) {
       if (cancel) return;
       const seen = new Set();
       const picked = [];
-      const perTerm = Math.max(4, Math.ceil(48 / collection.terms.length));
+      const perTerm = Math.max(4, Math.ceil(COLLECTION_LIMIT / collection.terms.length));
       for (const list of lists) {
         let taken = 0;
         for (const icon of list) {
           if (seen.has(icon.id)) continue;
           seen.add(icon.id);
           picked.push(icon);
-          if (++taken >= perTerm || picked.length >= 48) break;
+          if (++taken >= perTerm || picked.length >= COLLECTION_LIMIT) break;
         }
-        if (picked.length >= 48) break;
+        if (picked.length >= COLLECTION_LIMIT) break;
       }
-      setLiveIcons(picked.slice(0, 48));
+      setLiveIcons(picked.slice(0, COLLECTION_LIMIT));
     });
     return () => { cancel = true; };
   }, [catalog.ready, collection?.terms]);
@@ -88,6 +90,9 @@ export function CollectionDetailPage({ slug }) {
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
             {collection.description || (yours ? "A collection saved in this browser." : "")}
           </p>
+          {catalog.ready && base.length ? (
+            <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums">{base.length} icons</p>
+          ) : null}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button

@@ -60,6 +60,10 @@ export const categories = [
   { id: "isometric", label: "Isometric" },
   { id: "3d", label: "3D" },
   { id: "animated", label: "Animated" },
+  { id: "letters", label: "Letters" },
+  { id: "numbers", label: "Numbers" },
+  { id: "symbols", label: "Symbols" },
+  { id: "punctuation", label: "Punctuation" },
   { id: "emoji", label: "Emoji" },
   { id: "flags", label: "Flags" },
 ];

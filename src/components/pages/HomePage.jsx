@@ -6,6 +6,7 @@ import { IconGlyph } from "@/components/icons/IconGlyph";
 import { SearchBar } from "@/components/icons/SearchBar";
 import { categories } from "@/data/categories";
 import { collections } from "@/data/collections";
+import { animatedShowcase } from "@/data/animated-showcase";
 import { iconCount, packs, styles } from "@/data/packs";
 import { categoryCounts, styleCounts } from "@/data/stats";
 import { showcase } from "@/data/showcase";
@@ -20,6 +21,12 @@ export function HomePage() {
   const publishedStyles = styles.filter((style) => (styleCounts[style.id] || 0) > 0).length;
   const headline = iconCount >= 100000 ? "100,000+ icons. One developer library." : `${iconCount.toLocaleString("en-US")} icons. One developer library.`;
   const samples = showcase.slice(0, 8);
+  const glyphSets = [
+    ["letters", "Letters"],
+    ["numbers", "Numbers"],
+    ["symbols", "Symbols"],
+    ["punctuation", "Punctuation"],
+  ];
 
   function go(value = query) {
     navigate({ to: "/library", search: librarySearch({ q: value.trim(), sort: value.trim() ? "name" : "name" }) });
@@ -95,6 +102,55 @@ export function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 lg:px-6">
+        <div className="mb-4 flex items-end justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">Browse by type</h2>
+          <Link to="/library" search={librarySearch({})} className="text-sm text-muted-foreground hover:text-foreground">
+            All categories
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {glyphSets.map(([id, label]) => {
+            const category = categories.find((item) => item.id === id);
+            const count = categoryCounts[id] || 0;
+            return (
+              <Link
+                key={id}
+                to="/library"
+                search={librarySearch({ category: id })}
+                className="rounded-xl border border-border bg-card px-4 py-4 shadow-border transition-[box-shadow] duration-150 hover:shadow-border-hover"
+              >
+                <p className="text-sm font-medium">{category?.label || label}</p>
+                <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums">{count.toLocaleString("en-US")} icons</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 lg:px-6">
+        <div className="mb-4 flex items-end justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">Animated icons</h2>
+          <Link to="/library" search={librarySearch({ category: "animated" })} className="text-sm text-muted-foreground hover:text-foreground">
+            Browse animated
+          </Link>
+        </div>
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+          {animatedShowcase.map((icon) => (
+            <Link
+              key={icon.id}
+              to="/icons/$iconId"
+              params={{ iconId: icon.id }}
+              title={icon.name}
+              className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-lg bg-muted text-foreground hover:bg-accent"
+            >
+              <IconGlyph icon={icon} size={26} />
+              <span className="max-w-full truncate px-1.5 text-[11px] text-muted-foreground">{icon.name}</span>
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -10,6 +10,7 @@ import { useCollections } from "@/lib/collections";
 import { useCatalog, useMarkup } from "@/lib/use-catalog";
 import { downloadIconsZip } from "@/lib/export-zip";
 import { librarySearch } from "@/lib/library-search";
+import { trackCollectionOpen } from "@/lib/analytics";
 
 const COLLECTION_LIMIT = 64;
 
@@ -23,6 +24,9 @@ export function CollectionDetailPage({ slug }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const collection = curated || custom;
   const isTerms = Boolean(collection?.terms?.length);
+  useEffect(() => {
+    if (collection) trackCollectionOpen(collection.slug, collection.iconIds?.length || 0);
+  }, [collection?.slug]);
   const [liveIcons, setLiveIcons] = useState([]);
   useEffect(() => {
     if (!catalog.ready || !collection?.terms?.length) { setLiveIcons([]); return undefined; }

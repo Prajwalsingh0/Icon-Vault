@@ -17,6 +17,7 @@ import { useCollections } from "@/lib/collections";
 import { useCatalog, useMarkup } from "@/lib/use-catalog";
 import { buildCss, buildHtml, buildReact, buildSvg, buildVue, downloadPng, downloadText } from "@/lib/snippets";
 import { toast } from "sonner";
+import { trackIconView, trackIconDownload } from "@/lib/analytics";
 
 const initial = {
   size: 64,
@@ -85,6 +86,10 @@ export function IconDetailPage({ iconId }) {
 
   const pack = packById(icon.pack);
   const saved = favorites.has(icon.id);
+
+  useEffect(() => {
+    trackIconView(icon);
+  }, [icon.id]);
 
   function patch(partial) {
     setOptions((current) => ({ ...current, ...partial }));
@@ -247,6 +252,7 @@ export function IconDetailPage({ iconId }) {
                 try {
                   downloadText(`${icon.id}.svg`, snippets.svg, "image/svg+xml");
                   toast.success("SVG downloaded");
+                  trackIconDownload("svg");
                 } catch {
                   toast.error("Download failed");
                 }
@@ -262,6 +268,7 @@ export function IconDetailPage({ iconId }) {
                 try {
                   downloadPng(svgRef.current, `${icon.id}.png`, exportBackground());
                   toast.success("PNG downloaded");
+                  trackIconDownload("png");
                 } catch {
                   toast.error("PNG export failed");
                 }

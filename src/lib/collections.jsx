@@ -1,5 +1,7 @@
 // @ts-nocheck
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import { getUserData, saveUserData } from "@/lib/user-data";
 
 const KEY = "iconvault.collections";
 const CollectionsContext = createContext(null);
@@ -29,11 +31,39 @@ function read() {
 export function CollectionsProvider({ children }) {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
+  const { user, isPending } = useCurrentUserState();
+  const hydrated = useRef(false);
+  const saveTimer = useRef(null);
 
   useEffect(() => {
     setItems(read());
     setReady(true);
   }, []);
+
+  useEffect(() => {
+    if (!ready || isPending || hydrated.current) return;
+    hydrated.current = true;
+    if (!user) return;
+    getUserData()
+      .then((data) => {
+        if (!data?.collections?.length) return;
+        setItems((current) => {
+          const remote = data.collections.filter(isCollection);
+          const localSlugs = new Set(current.map((c) => c.slug));
+          return [...remote.filter((c) => !localSlugs.has(c.slug)), ...current];
+        });
+      })
+      .catch(() => {});
+  }, [ready, isPending, user]);
+
+  useEffect(() => {
+    if (!ready || !hydrated.current || !user) return;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      saveUserData({ data: { collections: items } }).catch(() => {});
+    }, 800);
+    return () => clearTimeout(saveTimer.current);
+  }, [items, ready, user]);
 
   useEffect(() => {
     if (!ready) return;

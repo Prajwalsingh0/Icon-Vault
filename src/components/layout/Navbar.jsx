@@ -7,12 +7,15 @@ import { librarySearch } from "@/lib/library-search";
 import { useFavorites } from "@/lib/favorites";
 import { useCompare } from "@/lib/compare";
 import { useTheme } from "@/lib/theme";
+import { UserButton } from "@/lib/auth/gates";
+import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { cn } from "@/lib/utils";
 
 const links = [
   { to: "/library", label: "Library", fuzzy: true },
   { to: "/collections", label: "Collections", fuzzy: true },
   { to: "/packs", label: "Packs", fuzzy: false },
+  { to: "/mcp", label: "MCP", fuzzy: false },
   { to: "/favorites", label: "Favorites", fuzzy: false },
   { to: "/compare", label: "Compare", fuzzy: false },
   { to: "/docs", label: "Docs", fuzzy: false },
@@ -23,6 +26,7 @@ export function Navbar() {
   const favorites = useFavorites();
   const compare = useCompare();
   const { theme, cycle, ready } = useTheme();
+  const { user, isPending } = useCurrentUserState();
   const themeLabel = theme === "dark" ? "Dark" : theme === "light" ? "Light" : "System";
 
   return (
@@ -52,6 +56,12 @@ export function Navbar() {
           >
             {favorites.count} saved
           </Link>
+          {!isPending && !user ? (
+            <Link to="/login" className="hidden h-10 items-center rounded-md px-3 text-sm text-muted-foreground hover:text-foreground sm:inline-flex">
+              Sign in
+            </Link>
+          ) : null}
+          <UserButton />
           <Button variant="ghost" size="icon" aria-label={`Theme is ${themeLabel}. Change theme.`} onClick={cycle} disabled={!ready}>
             <ThemeGlyph theme={ready ? theme : "system"} />
           </Button>

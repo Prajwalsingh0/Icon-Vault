@@ -16,6 +16,8 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LicensesRouteImport } from './routes/licenses'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PacksRouteImport } from './routes/packs'
 import { Route as CollectionsIndexRouteImport } from './routes/collections/index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections/$slug'
@@ -56,6 +58,16 @@ const LicensesRoute = LicensesRouteImport.update({
   path: '/licenses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PacksRoute = PacksRouteImport.update({
   id: '/packs',
   path: '/packs',
@@ -85,6 +97,8 @@ export interface FileRoutesByFullPath {
   '/favorites': typeof FavoritesRoute
   '/library': typeof LibraryRoute
   '/licenses': typeof LicensesRoute
+  '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/packs': typeof PacksRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/icons/$iconId': typeof IconsIconIdRoute
@@ -98,6 +112,8 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/library': typeof LibraryRoute
   '/licenses': typeof LicensesRoute
+  '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/packs': typeof PacksRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/icons/$iconId': typeof IconsIconIdRoute
@@ -112,6 +128,8 @@ export interface FileRoutesById {
   '/favorites': typeof FavoritesRoute
   '/library': typeof LibraryRoute
   '/licenses': typeof LicensesRoute
+  '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/packs': typeof PacksRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/icons/$iconId': typeof IconsIconIdRoute
@@ -127,6 +145,8 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/library'
     | '/licenses'
+    | '/login'
+    | '/mcp'
     | '/packs'
     | '/collections/$slug'
     | '/icons/$iconId'
@@ -140,6 +160,8 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/library'
     | '/licenses'
+    | '/login'
+    | '/mcp'
     | '/packs'
     | '/collections/$slug'
     | '/icons/$iconId'
@@ -153,6 +175,8 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/library'
     | '/licenses'
+    | '/login'
+    | '/mcp'
     | '/packs'
     | '/collections/$slug'
     | '/icons/$iconId'
@@ -167,6 +191,8 @@ export interface RootRouteChildren {
   FavoritesRoute: typeof FavoritesRoute
   LibraryRoute: typeof LibraryRoute
   LicensesRoute: typeof LicensesRoute
+  LoginRoute: typeof LoginRoute
+  McpRoute: typeof McpRoute
   PacksRoute: typeof PacksRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   IconsIconIdRoute: typeof IconsIconIdRoute
@@ -224,6 +250,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LicensesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/packs': {
       id: '/packs'
       path: '/packs'
@@ -263,6 +303,8 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritesRoute: FavoritesRoute,
   LibraryRoute: LibraryRoute,
   LicensesRoute: LicensesRoute,
+  LoginRoute: LoginRoute,
+  McpRoute: McpRoute,
   PacksRoute: PacksRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   IconsIconIdRoute: IconsIconIdRoute,

@@ -156,6 +156,44 @@ export function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 pb-12 lg:px-6">
         <div className="mb-4 flex items-end justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">MCP Agents</h2>
+          <Link to="/mcp" className="text-sm text-muted-foreground hover:text-foreground">
+            Explore agents
+          </Link>
+        </div>
+        <div className="rounded-2xl border border-border bg-card p-6 shadow-border">
+          <div className="mb-4">
+            <p className="text-sm text-muted-foreground">
+              Connect AI agents to extend IconVault with semantic search, icon generation, and automation.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: "Icon Search Assistant", desc: "AI-powered semantic search", icon: "search" },
+              { name: "SVG Optimizer", desc: "Optimize icons for production", icon: "zap" },
+              { name: "Icon Generator", desc: "Generate icons from text", icon: "sparkles" },
+              { name: "Color Palette", desc: "Suggest color schemes", icon: "palette" }
+            ].map((agent, i) => (
+              <Link
+                key={i}
+                to="/mcp"
+                className="flex items-center gap-3 rounded-xl border border-border bg-muted/50 p-4 transition-colors hover:bg-accent"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-background">
+                  <MCPMiniIcon name={agent.icon} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">{agent.name}</p>
+                  <p className="text-xs text-muted-foreground">{agent.desc}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 lg:px-6">
+        <div className="mb-4 flex items-end justify-between gap-4">
           <h2 className="text-xl font-semibold tracking-tight">Featured collections</h2>
           <Link to="/collections" className="text-sm text-muted-foreground hover:text-foreground">
             View all
@@ -196,4 +234,36 @@ export function HomePage() {
       </section>
     </div>
   );
+}
+
+function MCPMiniIcon({ name }) {
+  const icons = {
+    search: (
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+    ),
+    zap: (
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      </svg>
+    ),
+    sparkles: (
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3z" />
+      </svg>
+    ),
+    palette: (
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor" />
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+      </svg>
+    )
+  };
+
+  return icons[name] || icons.search;
 }

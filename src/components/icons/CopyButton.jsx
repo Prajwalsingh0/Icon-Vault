@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { copyText } from "@/lib/snippets";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { trackIconCopy } from "@/lib/analytics";
 
 export function CopyButton({
   text,
@@ -30,6 +31,7 @@ export function CopyButton({
           setCopied(true);
           const what = label.replace(/^copy\s+/i, "").replace(/\s+svg$/i, "SVG");
           toast.success(what ? `${what} copied` : "Copied to clipboard");
+          trackIconCopy(label);
           window.setTimeout(() => setCopied(false), 1400);
         } catch {
           setCopied(false);

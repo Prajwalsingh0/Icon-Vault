@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { IconGlyph } from "@/components/icons/IconGlyph";
 import { Button } from "@/components/ui/button";
@@ -9,11 +10,15 @@ import { librarySearch } from "@/lib/library-search";
 import { useCompare } from "@/lib/compare";
 import { useCatalog, useMarkup } from "@/lib/use-catalog";
 import { toast } from "sonner";
+import { trackCompareOpen } from "@/lib/analytics";
 
 const FORMATS = "SVG · HTML · React · Vue · CSS";
 
 export function ComparePage() {
   const compare = useCompare();
+  useEffect(() => {
+    trackCompareOpen(compare.count);
+  }, []);
   const { ready } = useCatalog();
   const markupReady = useMarkup(ready ? compare.ids : []);
   const icons = ready && markupReady ? compare.ids.map((id) => getIcon(id)).filter(Boolean) : [];

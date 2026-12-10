@@ -5,6 +5,7 @@ import { IconGlyph } from "@/components/icons/IconGlyph";
 import { cn } from "@/lib/utils";
 import { getIcon, isCatalogReady, loadMarkup, suggestIcons } from "@/lib/icon-registry";
 import { addRecentSearch, clearRecentSearches, getRecentSearches, POPULAR_SEARCHES } from "@/lib/recent-searches";
+import { trackSearch } from "@/lib/analytics";
 
 export function SearchBar({
   id,
@@ -71,6 +72,7 @@ export function SearchBar({
   function pick(text) {
     addRecentSearch(text);
     onChange(text);
+    trackSearch({ length: text.trim().length });
     onSubmit?.(text);
     setOpen(false);
     setActive(-1);
@@ -116,6 +118,7 @@ export function SearchBar({
         onSubmit={(event) => {
           event.preventDefault();
           addRecentSearch(value);
+          trackSearch({ length: value.trim().length });
           onSubmit?.(value);
           setOpen(false);
         }}

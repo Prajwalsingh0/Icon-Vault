@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { Toaster } from "sonner";
+import { Analytics } from "@vercel/analytics/react";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { AppShell } from "@/components/layout/AppShell";
 import appCss from "../styles.css?url";
@@ -51,6 +52,7 @@ function RootComponent() {
           </AppShell>
         </AuthProvider>
         <Toaster position="bottom-right" theme="system" />
+        <Analytics />
         <Scripts />
       </body>
     </html>
